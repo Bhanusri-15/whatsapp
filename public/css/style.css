@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #00a884;
+    --bg-color: #f0f2f5;
+    --dark-bg: #111b21;
+    --sidebar-bg: #ffffff;
+    --chat-bg: #efeae2;
+    --input-bg: #ffffff;
+    --text-primary: #111b21;
+    --text-secondary: #667781;
+    --border-color: #e9edef;
+}
+
+[data-theme="dark"] {
+    --bg-color: #111b21;
+    --sidebar-bg: #111b21;
+    --chat-bg: #0b141a;
+    --input-bg: #202c33;
+    --text-primary: #e9edef;
+    --text-secondary: #8696a0;
+    --border-color: #222d34;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.auth-body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #00a884;
+}
+
+.auth-container {
+    padding: 2rem;
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-card {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.auth-header h1 {
+    font-size: 1.8rem;
+    margin: 1rem 0 0.5rem;
+    color: #41525d;
+}
+
+.auth-header p {
+    color: #667781;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.whatsapp-icon {
+    font-size: 3.5rem;
+    color: #43d854;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #41525d;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #d1d7db;
+    border-radius: 6px;
+    outline: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.8rem;
+    background: #008069;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #d1d7db;
+    border-radius: 6px;
+    cursor: pointer;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.divider {
+    margin: 1.5rem 0;
+    position: relative;
+    border-bottom: 1px solid #e9edef;
+}
+
+.divider span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 0 10px;
+    color: #8696a0;
+    font-size: 0.8rem;
+}
+
+/* Chat Layout Base */
+.app-container {
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 400px;
+    min-width: 350px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.main-chat {
+    flex: 1;
+    background: var(--chat-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* More styles to be added */

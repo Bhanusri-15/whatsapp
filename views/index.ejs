@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ConnectHub - WhatsApp Clone</title>
+    <link rel="stylesheet" href="/css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="mobile-app">
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="logo-text">WhatsApp</h1>
+            <div class="header-actions">
+                <i class="fas fa-qrcode" id="qrIcon"></i>
+                <i class="fas fa-camera" id="cameraIconTop"></i>
+                <div class="more-menu">
+                    <i class="fas fa-ellipsis-v" id="menuBtn"></i>
+                    <ul class="dropdown-menu" id="headerDropdown">
+                        <li onclick="navigate('new-group')">New group</li>
+                        <li onclick="navigate('new-broadcast')">New broadcast</li>
+                        <li onclick="navigate('linked-devices')">Linked devices</li>
+                        <li onclick="navigate('payments')">Payments</li>
+                        <li onclick="navigate('read-all')">Read all</li>
+                        <li onclick="navigate('settings')">Settings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-viewport">
+        <!-- Chats Page (Default) -->
+        <section id="chats-page" class="view-page active">
+            <div class="search-bar-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+            </div>
+            
+            <div class="chat-list" id="mainChatList">
+                <!-- Chat Item Example -->
+                <div class="chat-item" onclick="openConversation('chat123', 'John Doe')">
+                    <div class="avatar-container">
+                        <img src="https://i.pravatar.cc/150?u=1" alt="Avatar">
+                    </div>
+                    <div class="chat-info">
+                        <div class="chat-row">
+                            <span class="chat-name">John Doe</span>
+                            <span class="chat-time">10:45 AM</span>
+                        </div>
+                        <div class="chat-row">
+                            <span class="chat-preview">Hey, are we still meeting today?</span>
+                            <span class="unread-count">2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="fab" id="newChatFab">
+                <i class="fas fa-comment-alt"></i>
+            </button>
+        </section>
+
+        <!-- Calls Page -->
+        <section id="calls-page" class="view-page">
+            <div class="calls-list">
+                <p class="empty-msg">No recent calls</p>
+            </div>
+            <button class="fab">
+                <i class="fas fa-phone-alt"></i>
+            </button>
+        </section>
+
+        <!-- Communities Page -->
+        <section id="communities-page" class="view-page">
+            <div class="community-intro">
+                <img src="/images/communities-icon.png" alt="Communities">
+                <h2>Stay connected with communities</h2>
+                <p>Communities bring members together in topic-based groups.</p>
+                <button class="btn-green">Start your community</button>
+            </div>
+        </section>
+
+        <!-- Updates Page -->
+        <section id="updates-page" class="view-page">
+            <div class="status-section">
+                <h3>Status</h3>
+                <div class="status-list">
+                    <div class="status-item my-status">
+                        <div class="avatar-ring add-status">
+                            <img src="https://i.pravatar.cc/150?u=me" alt="Me">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="status-info">
+                            <span class="status-name">My status</span>
+                            <span class="status-time">Tap to add status update</span>
+                        </div>
+                    </div>
+                    <p class="section-label">Recent updates</p>
+                    <!-- Statuses from friends would go here -->
+                </div>
+            </div>
+            <div class="channels-section">
+                <h3>Channels</h3>
+                <p class="section-desc">Stay updated on topics that matter to you. Find channels to follow below.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <div class="nav-item" onclick="switchTab('chats', this)">
+            <div class="nav-icon-container">
+                <i class="fas fa-comment"></i>
+                <span class="badge">5</span>
+            </div>
+            <span class="nav-label">Chats</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('updates', this)">
+            <i class="fas fa-circle-notch"></i>
+            <span class="nav-label">Updates</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('communities', this)">
+            <i class="fas fa-users"></i>
+            <span class="nav-label">Communities</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('calls', this)">
+            <i class="fas fa-phone"></i>
+            <span class="nav-label">Calls</span>
+        </div>
+    </nav>
+
+    <!-- Full Screen Conversation View -->
+    <section id="conversation-screen" class="full-screen-view">
+        <header class="chat-header">
+            <div class="header-left">
+                <i class="fas fa-arrow-left" id="backToChats"></i>
+                <img src="" alt="" id="convAvatar" class="header-avatar">
+                <div class="chat-meta">
+                    <h3 id="convName">Name</h3>
+                    <span id="convStatus">online</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <i class="fas fa-video"></i>
+                <i class="fas fa-phone"></i>
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </header>
+        <div class="message-container" id="convMessages">
+            <!-- Messages go here -->
+        </div>
+        <footer class="chat-footer">
+            <div class="input-card">
+                <i class="far fa-smile"></i>
+                <input type="text" id="mobMsgInput" placeholder="Message">
+                <i class="fas fa-paperclip"></i>
+                <i class="fas fa-camera"></i>
+            </div>
+            <button class="voice-btn" id="mobSendBtn">
+                <i class="fas fa-microphone" id="micIconMob"></i>
+                <i class="fas fa-paper-plane" id="sendIconMob" style="display:none;"></i>
+            </button>
+        </footer>
+    </section>
+
+    <!-- New Group Modal -->
+    <div id="new-group-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Group</h3>
+                <span class="close-modal" onclick="closeModal('new-group-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="group-name-input" placeholder="Group Subject">
+                <p class="section-label">Participants (Demo: Auto-select current user)</p>
+                <div class="participant-selector">
+                    <!-- Dynamic user list would go here -->
+                    <div class="selected-chip">You</div>
+                </div>
+                <button class="btn-green full-width" onclick="createGroup()">Create Group</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script imports -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="/js/mobile-app.js"></script>
+</body>
+</html>

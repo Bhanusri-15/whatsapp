@@ -1,0 +1,268 @@
+.sidebar-header {
+    background: #f0f2f5;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+    color: #54656f;
+    font-size: 20px;
+}
+
+.header-actions i {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.header-actions i:hover {
+    color: #000;
+}
+
+.search-container {
+    padding: 7px 12px;
+    background: #fff;
+    border-bottom: 1px solid #e9edef;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-bar {
+    flex: 1;
+    background: #f0f2f5;
+    padding: 5px 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+.search-bar i {
+    color: #8696a0;
+    font-size: 14px;
+}
+
+.search-container .fa-filter {
+    color: #8696a0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Chat List Items */
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.no-chats-msg {
+    text-align: center;
+    padding: 40px;
+    color: #8696a0;
+    font-size: 0.9rem;
+}
+
+/* Main Chat Welcome Screen */
+.no-chat-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #41525d;
+}
+
+.no-chat-container img {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 30px;
+}
+
+.no-chat-container h1 {
+    font-weight: 300;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.no-chat-container p {
+    color: #667781;
+    font-size: 0.9rem;
+    max-width: 450px;
+}
+
+.encrypt-footer {
+    position: absolute;
+    bottom: 40px;
+    color: #8696a0;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Chat Window Styles */
+.chat-window-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-header {
+    background: #f0f2f5;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 1px solid #d1d7db;
+}
+
+.chat-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+#activeChatAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.chat-details h3 {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.chat-details span {
+    font-size: 0.75rem;
+    color: #667781;
+}
+
+.chat-actions {
+    display: flex;
+    gap: 25px;
+    color: #54656f;
+    font-size: 18px;
+}
+
+.chat-actions i {
+    cursor: pointer;
+}
+
+/* Message Area */
+.messages-area {
+    flex: 1;
+    background: url('/images/bg-chat.png');
+    background-repeat: repeat;
+    padding: 20px 7%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message {
+    max-width: 65%;
+    padding: 6px 7px 8px 9px;
+    border-radius: 7.5px;
+    position: relative;
+    box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+    display: flex;
+    flex-direction: column;
+}
+
+.msg-me {
+    align-self: flex-end;
+    background: #d9fdd3;
+    border-top-right-radius: 0;
+}
+
+.msg-other {
+    align-self: flex-start;
+    background: #ffffff;
+    border-top-left-radius: 0;
+}
+
+.message-text {
+    font-size: 0.9rem;
+    color: #111b21;
+    margin-right: 40px;
+    word-break: break-all;
+}
+
+.message-time {
+    font-size: 11px;
+    color: #667781;
+    align-self: flex-end;
+    margin-top: -5px;
+}
+
+.read-tick {
+    color: #53bdeb;
+    margin-left: 3px;
+    font-size: 12px;
+}
+
+/* Message Footer */
+.message-footer {
+    background: #f0f2f5;
+    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.message-footer i {
+    color: #54656f;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.input-container {
+    flex: 1;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 9px 12px;
+    background: #ffffff;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.send-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.send-btn i {
+    color: #54656f;
+    transition: 0.2s;
+}
+
+.send-btn i:hover {
+    color: #008069;
+}

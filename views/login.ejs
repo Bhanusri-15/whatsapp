@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ConnectHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fab fa-whatsapp whatsapp-icon"></i>
+                <h1>Welcome to ConnectHub</h1>
+                <p>Chat seamlessly like WhatsApp Web</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary" id="loginBtn">Login</button>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <button type="button" class="btn-google" id="googleBtn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                Sign in with Google
+            </button>
+
+            <p class="auth-footer">
+                Don't have an account? <a href="/signup">Sign Up</a>
+            </p>
+            
+            <div id="devMode" style="margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 4px; font-size: 12px; color: #666; text-align: center;">
+                <p>🔧 Development Mode - Any Credentials Work!</p>
+                <p style="margin: 5px 0;">✅ Use ANY email and password to login</p>
+                <p style="margin: 5px 0;">✅ Click "Sign Up" to create new accounts</p>
+                <p style="margin: 5px 0;">✅ Google Sign-in also works</p>
+                <p style="margin: 5px 0; font-weight: bold; margin-top: 10px;">Quick Test Credentials:</p>
+                <p style="margin: 5px 0;">📧 <code>test@example.com</code> 🔐 <code>test123</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load scripts in order -->
+    <script>
+      window.firebaseConfig = {
+        apiKey: "<%= process.env.VITE_FIREBASE_API_KEY || 'YOUR_API_KEY' %>",
+        authDomain: "<%= process.env.VITE_FIREBASE_AUTH_DOMAIN || 'YOUR_AUTH_DOMAIN' %>",
+        projectId: "<%= process.env.VITE_FIREBASE_PROJECT_ID || 'YOUR_PROJECT_ID' %>",
+        storageBucket: "<%= process.env.VITE_FIREBASE_STORAGE_BUCKET || 'YOUR_STORAGE_BUCKET' %>",
+        messagingSenderId: "<%= process.env.VITE_FIREBASE_MESSAGING_SENDER_ID || 'YOUR_MESSAGING_SENDER_ID' %>",
+        appId: "<%= process.env.VITE_FIREBASE_APP_ID || 'YOUR_APP_ID' %>"
+      };
+    </script>
+    <script src="/js/mock-firebase.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js" onerror="console.log('Real Firebase failed to load, using mock')"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js" onerror="console.log('Real Firebase auth failed to load')"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

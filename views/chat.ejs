@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - ConnectHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1/index.js" type="module"></script>
+</head>
+<body data-user-id="<%= user.uid %>" data-user-name="<%= user.fullName %>">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <div class="user-profile">
+                    <img src="<%= user.photoURL %>" alt="Me" id="openProfile">
+                </div>
+                <div class="header-actions">
+                    <i class="fas fa-users" title="Communities"></i>
+                    <i class="fas fa-circle-notch" title="Status" id="openStatus"></i>
+                    <i class="fas fa-comment-dots" title="New Chat" id="newChat"></i>
+                    <div class="dropdown">
+                        <i class="fas fa-ellipsis-v" id="moreOptions"></i>
+                        <ul class="dropdown-menu" id="dropdownMenu">
+                            <li>New group</li>
+                            <li id="openStarred">Starred messages</li>
+                            <li id="openSettings">Settings</li>
+                            <li id="logoutBtn"><a href="/logout">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchChats" placeholder="Search or start new chat">
+                </div>
+                <i class="fas fa-filter"></i>
+            </div>
+
+            <div class="chat-list" id="chatList">
+                <!-- Chat items will be injected here -->
+                <div class="no-chats-msg">
+                    <p>Search for a user to start chatting</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-chat" id="mainChat">
+            <div id="noChatSelected" class="no-chat-container">
+                <img src="/images/welcome.png" alt="Welcome">
+                <h1>ConnectHub Web</h1>
+                <p>Send and receive messages without keeping your phone online.</p>
+                <div class="encrypt-footer">
+                    <i class="fas fa-lock"></i> End-to-end encrypted
+                </div>
+            </div>
+
+            <!-- Chat Window Hidden by Default -->
+            <div id="chatWindow" class="chat-window-container" style="display: none;">
+                <header class="chat-header">
+                    <div class="chat-info" id="chatInfo">
+                        <img src="" alt="User" id="activeChatAvatar">
+                        <div class="chat-details">
+                            <h3 id="activeChatName">User Name</h3>
+                            <span id="activeChatStatus">online</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <i class="fas fa-video"></i>
+                        <i class="fas fa-phone"></i>
+                        <div class="divider-v"></div>
+                        <i class="fas fa-search"></i>
+                        <i class="fas fa-ellipsis-v"></i>
+                    </div>
+                </header>
+
+                <div class="messages-area" id="messagesArea">
+                    <!-- Messages will be injected here -->
+                </div>
+
+                <footer class="message-footer">
+                    <i class="far fa-smile" id="emojiBtn"></i>
+                    <label for="fileInput"><i class="fas fa-plus"></i></label>
+                    <input type="file" id="fileInput" hidden accept="image/*,.pdf,.doc">
+                    
+                    <div class="input-container">
+                        <input type="text" id="messageInput" placeholder="Type a message">
+                    </div>
+                    
+                    <button id="sendBtn" class="send-btn">
+                        <i class="fas fa-paper-plane" id="sendIcon"></i>
+                        <i class="fas fa-microphone" id="micIcon" style="display: none;"></i>
+                    </button>
+                </footer>
+                
+                <emoji-picker id="emojiPicker" style="display: none; position: absolute; bottom: 70px; left: 10px;"></emoji-picker>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals (Profile, Status, Settings etc) -->
+    <!-- We will define these in the CSS and dynamically create them -->
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+</html>

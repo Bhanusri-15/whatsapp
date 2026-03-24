@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* WhatsApp-inspired light theme */
+    --background: 120 5% 96%;
+    --foreground: 200 15% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 15% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 15% 10%;
+
+    --primary: 153 52% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 120 5% 92%;
+    --secondary-foreground: 200 15% 10%;
+
+    --muted: 120 5% 92%;
+    --muted-foreground: 200 10% 46%;
+
+    --accent: 153 52% 33%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 5% 88%;
+    --input: 120 5% 88%;
+    --ring: 153 52% 33%;
+
+    --radius: 0.5rem;
+
+    /* WhatsApp custom tokens */
+    --wa-teal-dark: 168 76% 22%;
+    --wa-teal: 153 52% 33%;
+    --wa-teal-light: 153 52% 42%;
+    --wa-green: 134 61% 41%;
+    --wa-chat-bg: 33 27% 88%;
+    --wa-bubble-out: 102 44% 88%;
+    --wa-bubble-in: 0 0% 100%;
+    --wa-header: 153 52% 33%;
+    --wa-search-bg: 120 5% 95%;
+    --wa-panel-bg: 0 0% 100%;
+    --wa-hover: 120 5% 94%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 200 15% 10%;
+    --sidebar-primary: 153 52% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 120 5% 94%;
+    --sidebar-accent-foreground: 200 15% 10%;
+    --sidebar-border: 120 5% 88%;
+    --sidebar-ring: 153 52% 33%;
+  }
+
+  .dark {
+    --background: 200 15% 8%;
+    --foreground: 120 5% 92%;
+
+    --card: 200 15% 11%;
+    --card-foreground: 120 5% 92%;
+
+    --popover: 200 15% 11%;
+    --popover-foreground: 120 5% 92%;
+
+    --primary: 153 52% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 15% 15%;
+    --secondary-foreground: 120 5% 92%;
+
+    --muted: 200 15% 15%;
+    --muted-foreground: 200 10% 55%;
+
+    --accent: 153 52% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 15% 18%;
+    --input: 200 15% 18%;
+    --ring: 153 52% 42%;
+
+    /* WhatsApp dark custom tokens */
+    --wa-teal-dark: 168 76% 18%;
+    --wa-teal: 153 52% 36%;
+    --wa-teal-light: 153 52% 42%;
+    --wa-green: 134 61% 41%;
+    --wa-chat-bg: 200 15% 12%;
+    --wa-bubble-out: 153 30% 18%;
+    --wa-bubble-in: 200 15% 16%;
+    --wa-header: 200 15% 14%;
+    --wa-search-bg: 200 15% 14%;
+    --wa-panel-bg: 200 15% 11%;
+    --wa-hover: 200 15% 16%;
+
+    --sidebar-background: 200 15% 11%;
+    --sidebar-foreground: 120 5% 92%;
+    --sidebar-primary: 153 52% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 15% 16%;
+    --sidebar-accent-foreground: 120 5% 92%;
+    --sidebar-border: 200 15% 18%;
+    --sidebar-ring: 153 52% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .wa-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .wa-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .wa-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+  .wa-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}

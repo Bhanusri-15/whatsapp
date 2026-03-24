@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read user profiles
+      allow read: if request.auth != null;
+
+      // Users can only create their own document
+      allow create: if request.auth != null && request.auth.uid == userId;
+
+      // Users can only update their own document
+      allow update: if request.auth != null && request.auth.uid == userId;
+
+      // Users cannot delete documents
+      allow delete: if false;
+    }
+
+    // Chats collection
+    match /chats/{chatId} {
+      // Users can read chats they're participants in
+      allow read: if request.auth != null && request.auth.uid in resource.data.participants;
+
+      // Users can create chats if they're a participant
+      allow create: if request.auth != null && request.auth.uid in request.resource.data.participants;
+
+      // Users can update chats they're participants in
+      allow update: if request.auth != null && request.auth.uid in resource.data.participants;
+
+      // Messages subcollection
+      match /messages/{messageId} {
+        // Users can read messages in chats they're participants in
+        allow read: if request.auth != null && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+
+        // Users can create messages in chats they're participants in
+        allow create: if request.auth != null && 
+                         request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants &&
+                         request.resource.data.senderId == request.auth.uid;
+
+        // Users can only delete their own messages
+        allow delete: if request.auth != null && resource.data.senderId == request.auth.uid;
+
+        // Users can update their own messages
+        allow update: if request.auth != null && resource.data.senderId == request.auth.uid;
+      }
+    }
+  }
+}
